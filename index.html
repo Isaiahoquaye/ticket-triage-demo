@@ -6,7 +6,36 @@
 </head>
 <body>
   <h1>Support Ticket Triage Demo</h1>
-  <p>Coming soon: paste a support ticket and watch it get sorted by category, urgency, and sentiment — with a draft reply a human approves.</p>
-  <p>Built by Isaiah Oquaye. Hosted on Azure Static Web Apps (Free tier).</p>
+  <p>Paste a support ticket below. The assistant sorts it by category, urgency, and sentiment — a human always approves the reply.</p>
+
+  <textarea id="ticket" rows="6" cols="60" placeholder="Example: I was charged twice this month and I need a refund now. This is unacceptable."></textarea>
+  <br><br>
+  <button id="sortBtn">Sort this ticket</button>
+
+  <div id="result"></div>
+
+  <p>Built by Isaiah Oquaye. Hosted on Azure App Service (Free tier).</p>
+
+  <script>
+    document.getElementById('sortBtn').addEventListener('click', async () => {
+      const text = document.getElementById('ticket').value;
+      const resultBox = document.getElementById('result');
+      resultBox.innerHTML = '<p>Sorting...</p>';
+
+      const response = await fetch('/api/triage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+
+      const data = await response.json();
+      resultBox.innerHTML =
+        '<h2>Result</h2>' +
+        '<p><strong>Category:</strong> ' + data.category + '</p>' +
+        '<p><strong>Urgency:</strong> ' + data.urgency + '</p>' +
+        '<p><strong>Sentiment:</strong> ' + data.sentiment + '</p>' +
+        '<p><strong>Human needed now:</strong> ' + (data.humanNeeded ? 'Yes' : 'No') + '</p>';
+    });
+  </script>
 </body>
 </html>
