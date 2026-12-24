@@ -1,0 +1,12 @@
+{
+  "name": "ticket-triage-demo",
+  "version": "1.0.0",
+  "description": "Support ticket triage demo hosted on Azure App Service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
